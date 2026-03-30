@@ -1,0 +1,97 @@
+body {
+  background-color: #000000;
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 40px 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.search-box {
+  width: 320px;
+  padding: 14px 24px;
+  border: none;
+  outline: none;
+  border-radius: 50px;
+  background: #111;
+  color: white;
+  font-size: 16px;
+  margin-bottom: 40px;
+  
+}
+
+.cards {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 10px 0;
+  width: 100%;
+  max-width: 1400px;
+  scrollbar-width: none;           /* Firefox */
+}
+
+.cards::-webkit-scrollbar {
+  display: none;                   /* Chrome, Safari, Edge */
+}
+
+/* Individual Card Styles */
+.card {
+  position: relative;
+  width: 200px;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  flex-shrink: 0;                  /* Important for horizontal scroll */
+}
+
+.bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.blurred-layer {
+  position: absolute;
+  inset: 0;                        /* Covers full card */
+  background-size: cover;
+  background-position: center;
+  filter: blur(18px);
+  opacity: 0.75;
+  z-index: 1;
+}
+
+.content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px 20px 20px;
+  z-index: 2;
+  background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+}
+
+.content h3 {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  margin-top: 0;
+}
+
+.content p {
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.95;
+  margin: 0;
+}
+
+/* Optional: Make cards slightly bigger on bigger screens */
+@media (min-width: 768px) {
+  .card {
+    width: 210px;
+    height: 320px;
+  }
+}
